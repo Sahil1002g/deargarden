@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #245c42;
+  --color-forest-dark: #1b4632;
+  --color-forest-light: #2e7353;
+  --color-sage: #a8c3a0;
+  --color-sage-soft: #e6eee4;
+  --color-sage-muted: #d5e2d1;
+  --color-cream: #f8f7f0;
+  --color-cream-dark: #efede2;
+  --color-sun: #e9c879;
+  --color-sun-soft: #fbf3df;
+  --color-charcoal: #26352d;
+  --color-charcoal-muted: #5a6c62;
+  --color-terracotta: #c86d51;
+  --color-terracotta-soft: #f8e9e4;
+  --color-water: #4b8da8;
+  --color-water-soft: #e4f0f5;
+
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-btn: 0.875rem;
+  --shadow-soft: 0 2px 12px rgba(38, 53, 45, 0.05), 0 1px 2px rgba(38, 53, 45, 0.03);
+  --shadow-lift: 0 12px 32px rgba(38, 53, 45, 0.08), 0 2px 6px rgba(38, 53, 45, 0.04);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-cream);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--color-forest);
+  }
+}
+
+.card-surface {
+  background-color: #ffffff;
+  border: 1px solid rgba(38, 53, 45, 0.07);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.card-interactive {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(36, 92, 66, 0.18);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(38, 53, 45, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(38, 53, 45, 0.28);
+}
+
+/* Safe area padding for mobile bottom nav */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* 9:16 Mobile App Stage & Frame */
+.phone-stage {
+  min-height: 100dvh;
+  width: 100%;
+  background: var(--color-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-frame {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  background: var(--color-cream);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (min-width: 520px) {
+  .phone-stage {
+    padding: 16px;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(168, 195, 160, 0.38), transparent 45%),
+      radial-gradient(circle at 82% 80%, rgba(233, 200, 121, 0.25), transparent 45%),
+      #ebe9dc;
+  }
+
+  .phone-frame {
+    height: min(calc(100dvh - 32px), 844px);
+    aspect-ratio: 9 / 16;
+    width: auto;
+    max-width: 100%;
+    border-radius: 2.5rem;
+    border: 8px solid #1d2822;
+    box-shadow:
+      0 28px 65px rgba(24, 38, 30, 0.22),
+      0 8px 20px rgba(24, 38, 30, 0.12),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+}
+
+.phone-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.phone-scroll::-webkit-scrollbar {
+  display: none;
+}
